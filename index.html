@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plants vs. Zombies · Reversed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <header id="topbar">
+      <div id="brand">
+        <h1>Plants vs. Zombies <span>REVERSED</span></h1>
+        <p id="tagline">The garden wears the browncoats now.</p>
+      </div>
+      <div id="brains-counter" title="Brains — your currency">🧠 <span id="brains-amount">150</span></div>
+      <div id="wave-label">Wave 0 / 4</div>
+      <div id="top-controls">
+        <button id="pause-btn" title="Pause / resume (Space)">Pause</button>
+        <button id="restart-btn" title="Restart level">Restart</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+          </select>
+        </label>
+        <button id="sound-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <nav id="cards" aria-label="Zombie defense cards"></nav>
+
+    <div id="stage">
+      <div id="nursery" aria-hidden="true">
+        <div class="greenhouse">
+          <div class="glass"></div>
+          <div class="roof"></div>
+          <span class="nursery-sign">NURSERY</span>
+          <div class="vine v1"></div>
+          <div class="vine v2"></div>
+        </div>
+      </div>
+
+      <div id="lawn">
+        <div id="cells"></div>
+        <div id="entities"></div>
+        <div id="mowers"></div>
+        <div id="banner" class="hidden"></div>
+        <div id="toast" class="hidden"></div>
+        <div id="overlay">
+          <div class="overlay-card">
+            <h2 id="overlay-title">Plants vs. Zombies<br><span>REVERSED</span></h2>
+            <p id="overlay-text">
+              The plants are done being eaten. They've put on the browncoats,
+              raised the brain flag, and they're marching on <strong>your</strong> house.
+              You're the zombie now — pick your defenders, then hold the brains.
+            </p>
+            <div id="loadout" class="hidden">
+              <p id="loadout-title">Choose your zombies <span id="loadout-count">6 / 6</span></p>
+              <div id="loadout-grid"></div>
+              <p id="loadout-note">Click a zombie to add or drop it — then march.</p>
+            </div>
+            <ul id="overlay-list">
+              <li>Click <strong>brain tokens</strong> to collect them.</li>
+              <li>Brainblooms fund everything. Cabbage Pults lob left.</li>
+              <li>Bucketblocks hold the line. Cherry Bomb Zombie clears a 3×3.</li>
+              <li>Survive 4 waves of Gargantua Sunflowers — they come two at a time.</li>
+              <li>Watch for <strong>Doom Shrooms</strong>: purple bombs that clear your whole board.</li>
+            </ul>
+            <button id="overlay-btn" class="big-btn">Defend the Brains</button>
+            <p class="overlay-hint">Space pauses · 1–6 pick cards · Esc cancels · keys place units</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="house" aria-hidden="true">
+        <div class="siding"></div>
+        <div class="porch-roof"></div>
+        <div class="door">
+          <div class="door-panel"></div>
+          <div class="knob"></div>
+        </div>
+        <div class="window">
+          <div class="zombie-peek"></div>
+        </div>
+        <div class="brains-sign">🧠<br><span>BRAINS</span></div>
+        <div class="jar">🧠</div>
+      </div>
+    </div>
+
+    <p id="instructions">
+      Pick up to six zombie defenders, then select a card and click a lawn tile. Brainblooms drop brain tokens (25 each) — click to collect.
+      Pults lob cabbages leftward; Bucketblocks absorb bites; Fish Cannons launch double exploding fish (1% chance to nuke the whole lawn); Frost Pults slow; Gatling Ghouls launch four fish at once.
+      Chomper Ghouls swallow one plant at a time; Torch Ghouls ignite fish passing through; Spike Zombies bite back; the Gargantuar flattens plants with a telephone pole. Every plant is now a Gargantua Sunflower, arriving in pairs — and some spawns are Doom Shrooms that detonate your entire board. Survive all four waves.
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
